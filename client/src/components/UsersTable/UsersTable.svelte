@@ -1,17 +1,16 @@
 <script>
   import { onMount } from 'svelte';
   import { fetchGet, fetchDelete } from '../../util/fetchUtil';
-
-  let users = $state([]);
+  import { getUsers, updateUser, removeUser, setUsers } from '../../stores/userstore.svelte';
 
   onMount(async () => {
     const { data } = await fetchGet('/users');
-    users = data;
+    setUsers(data);
   });
 
   async function deleteUser(userID) {
     await fetchDelete(`/users/${userID}`);
-    users = users.filter((user) => user.id !== userID);
+    removeUser(userID);
   }
 </script>
 
@@ -26,7 +25,7 @@
     </tr>
   </thead>
   <tbody>
-    {#each users as user}
+    {#each getUsers() as user}
       <tr class="table-users">
         <td>{user.id}</td>
         <td>{user.username}</td>
