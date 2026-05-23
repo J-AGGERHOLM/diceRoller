@@ -9,7 +9,7 @@
   let showModal = $state(false);
 
   onMount(async () => {
-    const { data } = await fetchGet('/characters/');
+    const data = await fetchGet('/characters/');
     characters = data;
   });
 
@@ -24,9 +24,7 @@
   <div class="content">
     <div class="header-row">
       <h4 class="page-header">Your characters</h4>
-      <button class="create-character-button" onclick={() => (showModal = true)}
-        >New Character</button
-      >
+      <button class="create-character-btn" onclick={() => (showModal = true)}>New Character</button>
     </div>
     <div class="divider"></div>
     <div class="cards-container">
@@ -71,7 +69,7 @@
     padding-bottom: 10px;
   }
 
-  .create-character-button {
+  .create-character-btn {
     background-color: #22c55e;
     padding: 8px 16px;
     border: none;

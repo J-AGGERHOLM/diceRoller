@@ -5,8 +5,7 @@ export async function fetchGet(endpoint) {
     const response = await fetch(`${BASE_URL}${endpoint}`, {
       credentials: 'include',
     });
-    const data = await response.json();
-    return { ok: response.ok, data };
+    return await response.json();
   } catch (error) {
     console.log(error);
   }
@@ -22,8 +21,7 @@ export async function fetchPost(endpoint, body) {
       },
       body: JSON.stringify(body),
     });
-    const data = await response.json();
-    return { ok: response.ok, data };
+    return await response.json();
   } catch (error) {
     console.log(error);
   }
@@ -39,8 +37,7 @@ export async function fetchPut(endpoint, body) {
       },
       body: JSON.stringify(body),
     });
-    const data = await response.json();
-    return { ok: response.ok, data };
+    return await response.json();
   } catch (error) {
     console.log(error);
   }
@@ -55,8 +52,7 @@ export async function fetchDelete(endpoint) {
         'Content-Type': 'application/json',
       },
     });
-    const data = await response.json();
-    return { ok: response.ok, data };
+    return await response.json();
   } catch (error) {
     console.log(error);
   }

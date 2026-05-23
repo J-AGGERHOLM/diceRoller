@@ -11,7 +11,7 @@ function isAdmin(req, res, next) {
   if (isAdmin) {
     return next();
   }
-  res.status(403).send({ errorMessage: "You are not an admin!" });
+  res.status(403).send({ ok: false, message: "You are not an admin!" });
 }
 
 router.post("/auth/login", async (req, res) => {
@@ -25,7 +25,7 @@ router.post("/auth/login", async (req, res) => {
   const result = response[0];
 
   if(!result){
-    return res.status(401).send({ message: "Invalid Credentials" });
+    return res.status(401).send({ ok: false, message: "Invalid Credentials" });
   }
 
   req.session.user_id = result.id;
@@ -53,20 +53,20 @@ router.post("/auth/login", async (req, res) => {
     console.log("Preview URL: %s", getPreviewUrl(info));
     // =============== email part ends ===============//
 
-    res.status(200).send({ message: "You're logged in" });
+    res.status(200).send({ ok: true, message: "You're logged in" });
   } else {
     req.session.loggedIn = false;
-    res.status(401).send({ message: "Invalid credentials" });
+    res.status(401).send({ ok:false, message: "Invalid credentials" });
   }
 });
 
 router.get("/auth/authorize", isAdmin, (req, res) => {
-  res.send({ message: "You are an admin, yay!" });
+  res.send({ ok: true, message: "You are an admin, yay!" });
 });
 
 router.get("/auth/logout", (req, res) => {
   req.session.destroy((error) => {
-    res.status(200).send({ message: "You're logged out" });
+    res.status(200).send({ ok: true, message: "You're logged out" });
   });
 });
 
