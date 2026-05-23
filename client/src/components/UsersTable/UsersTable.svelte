@@ -20,11 +20,8 @@
   }
 
   async function openEditModal(userID) {
-    console.log('opening model');
     const newUser = await fetchGet(`/users/${userID}`);
-    console.log('setting new user', newUser);
     setUser(newUser[0]);
-    console.log('the user was set');
     showEditModal = true;
   }
 </script>

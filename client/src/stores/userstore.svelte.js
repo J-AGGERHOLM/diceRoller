@@ -24,7 +24,7 @@ export function removeUser(userID) {
 export function updateUser(userID, updatedUser) {
   const index = users.findIndex((u) => u.id === userID);
   let user = users[index];
-  user.username = updatedUser.name;
+  user.username = updatedUser.username;
   user.password = updatedUser.password;
   user.role = updatedUser.role;
 }

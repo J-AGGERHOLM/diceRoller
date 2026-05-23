@@ -3,58 +3,63 @@
   import { updateUser } from '../../stores/userstore.svelte';
   import { setUser, getUser } from '../../stores/userstore.svelte';
 
-  let user;
+  let { showEditModal = $bindable(), user = null } = $props();
 
-  let { showEditModal = $bindable(), username = '', password = '', role = '' } = $props();
-
-  let dialog = $state();
-
+  //because i have dependencies of the user being intantiated, we conditionally render the modal
   $effect(() => {
     if (showEditModal) {
       user = getUser();
-      username = user.username;
-      password = user.password;
-      role = user.role;
+    }
+  });
+
+  let dialog = $state();
+
+  //only render the dialog if it both user and dialog exists
+  $effect(() => {
+    if (user && dialog) {
       dialog.showModal();
     }
   });
 
   async function SaveUpdate(event) {
     event.preventDefault();
-    await fetchPut(`/user/${user.id}`, { username, password, role });
+    await fetchPut(`/users/${user.id}`, user);
     updateUser(user.id, user);
     dialog.close();
   }
 </script>
 
-<dialog
-  class="modal-container"
-  bind:this={dialog}
-  onclose={() => (showEditModal = false)}
-  onclick={(e) => {
-    if (e.target === dialog) dialog.close();
-  }}
->
-  <button class="close-btn" onclick={() => dialog.close()}><i class="fa-solid fa-xmark"></i></button
+{#if user}
+  <dialog
+    class="modal-container"
+    bind:this={dialog}
+    onclose={() => (showEditModal = false)}
+    onclick={(e) => {
+      if (e.target === dialog) dialog.close();
+    }}
   >
+    <button class="close-btn" onclick={() => dialog.close()}
+      ><i class="fa-solid fa-xmark"></i></button
+    >
 
-  <h4>Edit User</h4>
-  <form class="content">
-    <label>Username</label>
-    <input type="text" bind:value={username} />
-    <label>Password</label>
-    <input type="password" bind:value={password} />
-    <label>Role</label>
-    <select bind:value={role}>
-      <option value="" disabled> Select a Role</option>
-      <option value="User"> User</option>
-      <option value="Admin"> Admin</option>
-    </select>
-    <div class="options-row">
-      <button type="submit" class="save-btn" onclick={SaveUpdate}>Save</button>
-    </div>
-  </form>
-</dialog>
+    <h4>Edit User</h4>
+    <form class="content">
+      <label>Username</label>
+      <input type="text" bind:value={user.username} />
+      <label>Password</label>
+      <input type="password" bind:value={user.password} />
+      <label>Role</label>
+      <select bind:value={user.role}>
+        <option value="" disabled> Select a Role</option>
+        <option value="User"> User</option>
+        <option value="Admin"> Admin</option>
+      </select>
+      <div class="options-row">
+        <button type="submit" class="save-btn" onclick={SaveUpdate}>Save</button>
+      </div>
+    </form>
+  </dialog>
+{/if}
 
 <style>
   .content {
