@@ -24,6 +24,7 @@
 
   onMount(() => {
     checkAdmin();
+    
   });
 </script>
 

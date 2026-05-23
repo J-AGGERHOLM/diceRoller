@@ -1,4 +1,3 @@
-import toastr from 'toastr';
 import { fetchGet } from '../util/fetchUtil';
 import { writable } from 'svelte/store';
 

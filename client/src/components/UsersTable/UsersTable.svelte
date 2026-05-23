@@ -3,8 +3,11 @@
   import { fetchGet, fetchDelete } from '../../util/fetchUtil';
   import { getUsers, updateUser, removeUser, setUsers } from '../../stores/userstore.svelte';
   import UserModal from '../UserModal/UserModal.svelte';
+  import EditUserModal from '../EditUserModal/EditUserModal.svelte';
+  import { setUser } from '../../stores/userstore.svelte';
 
   let showModal = $state(false);
+  let showEditModal = $state(false);
 
   onMount(async () => {
     const data = await fetchGet('/users');
@@ -15,9 +18,19 @@
     await fetchDelete(`/users/${userID}`);
     removeUser(userID);
   }
+
+  async function openEditModal(userID) {
+    console.log('opening model');
+    const newUser = await fetchGet(`/users/${userID}`);
+    console.log('setting new user', newUser);
+    setUser(newUser[0]);
+    console.log('the user was set');
+    showEditModal = true;
+  }
 </script>
 
 <UserModal bind:showModal></UserModal>
+<EditUserModal bind:showEditModal></EditUserModal>
 <div>
   <div class="btn-row">
     <button class="create-btn" onclick={() => (showModal = true)}>New User</button>
@@ -39,11 +52,16 @@
           <td>{user.username}</td>
           <td>{user.password}</td>
           <td>{user.role}</td>
-          <td
-            ><button onclick={() => deleteUser(user.id)} class="delete-btn"
-              ><i class="fa-regular fa-trash-can"></i></button
-            ></td
-          >
+          <td>
+            <div class="user-btns">
+              <button onclick={() => deleteUser(user.id)} class="delete-btn"
+                ><i class="fa-regular fa-trash-can"></i></button
+              >
+              <button class="edit-btn" onclick={() => openEditModal(user.id)}
+                ><i class="fa-solid fa-pen"></i></button
+              >
+            </div>
+          </td>
         </tr>
       {/each}
     </tbody>
@@ -64,6 +82,17 @@
     background-color: rgba(0, 0, 0, 0);
     border: none;
     color: #ef4444;
+    font-size: larger;
+  }
+
+  .user-btns {
+    row-gap: 10px;
+  }
+
+  .edit-btn {
+    background-color: rgba(0, 0, 0, 0);
+    border: none;
+    color: #335380;
     font-size: larger;
   }
   .create-btn {
