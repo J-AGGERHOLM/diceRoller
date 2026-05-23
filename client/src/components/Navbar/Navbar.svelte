@@ -12,10 +12,10 @@
     try {
       const result = await fetchGet('/auth/logout');
       if (result.ok) {
-        toastr.info(result.data.message, 'succes');
+        toastr.info(result.message, 'succes');
         navigate('/');
       } else {
-        toastr.warning(result.data.message, 'error');
+        toastr.warning(result.message, 'error');
       }
     } catch (error) {
       toastr.warning(error, 'error');

@@ -2,7 +2,6 @@
   import { navigate } from 'svelte-routing';
   import { fetchGet, fetchPost } from '../../util/fetchUtil.js';
   import toastr from 'toastr';
-  import 'toastr/build/toastr.min.css';
 
   let username = '';
   let password = '';
@@ -13,10 +12,10 @@
     const result = await fetchPost('/auth/login', { username, password });
 
     if (result.ok) {
-      toastr.info(result.data.message, 'success');
+      toastr.info(result.message, 'success');
       navigate('/overview');
     } else {
-      toastr.warning(result.data.message, 'error');
+      toastr.warning(result.message, 'error');
     }
   }
 </script>

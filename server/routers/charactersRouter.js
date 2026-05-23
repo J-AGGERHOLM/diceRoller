@@ -31,12 +31,21 @@ router.get("/characters/:characterid", async (req, res) => {
 // create new character
 router.post("/characters", async (req, res) => {
     const user_id = req.session.user_id;
-    const { name, level, race, class_name } = req.body;
+    const { 
+        name, level, 
+        race, class_name, 
+        str_score = 10, 
+        dex_score = 10, 
+        con_score = 10, 
+        int_score = 10, 
+        wis_score = 10, 
+        cha_score = 10
+    } = req.body;
 
     await db.execute(`INSERT INTO characters (
-        user_id, name, level, race, class_name)
-        VALUES (?, ?, ?, ?, ?)`,
-    [user_id, name, level, race, class_name]);
+        user_id, name, level, race, class_name, str_score, dex_score, con_score, int_score, wis_score, cha_score)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+    [user_id, name, level, race, class_name, str_score, dex_score, con_score, int_score, wis_score, cha_score]);
 
     res.send({ data: `${name} added to the database`})
 

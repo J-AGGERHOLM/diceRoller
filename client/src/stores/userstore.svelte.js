@@ -5,7 +5,8 @@ export function getUsers() {
 }
 
 export function setUsers(newUsers) {
-  users = newUsers;
+  users = [];
+  users.push(...newUsers);
 }
 
 export function addUser(user) {
@@ -13,11 +14,10 @@ export function addUser(user) {
 }
 
 export function removeUser(userID) {
-    users = users.filter(user => user.id !== userID);
+  users = users.filter((user) => user.id !== userID);
 }
 
-export function updateUser(user, updatedUser ) {
-    const index = users.findIndex(u => u.id === user.id);
-    Object.assign(users[index], updatedUser);
+export function updateUser(user, updatedUser) {
+  const index = users.findIndex((u) => u.id === user.id);
+  Object.assign(users[index], updatedUser);
 }
-

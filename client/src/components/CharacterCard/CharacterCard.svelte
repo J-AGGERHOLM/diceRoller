@@ -12,7 +12,7 @@
   };
 
   async function getCharacter(characterId) {
-    const { data } = await fetchGet(`/characters/${characterId}`);
+    const data = await fetchGet(`/characters/${characterId}`);
     characterStore.set(data);
   }
 
