@@ -1,15 +1,15 @@
 export const classList = [
   { name: 'Barbarian', hitDie: 12, savingThrows: ['str', 'con'], color: 'red' },
-  { name: 'Bard', hitDie: 8, savingThrows: ['dex', 'cha'], color: 'purple' },
-  { name: 'Cleric', hitDie: 8, savingThrows: ['wis', 'cha'], color: 'yellow' },
-  { name: 'Druid', hitDie: 8, savingThrows: ['int', 'wis'], color: 'yellowgreen' },
+  { name: 'Bard', hitDie: 8, savingThrows: ['dex', 'cha'], color: 'DeepPink' },
+  { name: 'Cleric', hitDie: 8, savingThrows: ['wis', 'cha'], color: 'gold' },
+  { name: 'Druid', hitDie: 8, savingThrows: ['int', 'wis'], color: 'Olive' },
   { name: 'Fighter', hitDie: 10, savingThrows: ['str', 'con'], color: 'brown' },
   { name: 'Monk', hitDie: 8, savingThrows: ['str', 'dex'], color: 'orange' },
   { name: 'Paladin', hitDie: 10, savingThrows: ['wis', 'cha'], color: 'goldenrod' },
-  { name: 'Ranger', hitDie: 10, savingThrows: ['str', 'dex'], color: 'green' },
-  { name: 'Rogue', hitDie: 8, savingThrows: ['dex', 'int'], color: 'darkmagenta' },
-  { name: 'Sorcerer', hitDie: 6, savingThrows: ['con', 'cha'], color: 'cyan' },
-  { name: 'Warlock', hitDie: 8, savingThrows: ['wis', 'cha'], color: 'darkorchid' },
+  { name: 'Ranger', hitDie: 10, savingThrows: ['str', 'dex'], color: 'MediumSeaGreen' },
+  { name: 'Rogue', hitDie: 8, savingThrows: ['dex', 'int'], color: 'grey' },
+  { name: 'Sorcerer', hitDie: 6, savingThrows: ['con', 'cha'], color: 'SkyBlue' },
+  { name: 'Warlock', hitDie: 8, savingThrows: ['wis', 'cha'], color: 'DarkMagenta' },
   { name: 'Wizard', hitDie: 6, savingThrows: ['int', 'wis'], color: 'blue' },
 ];
 

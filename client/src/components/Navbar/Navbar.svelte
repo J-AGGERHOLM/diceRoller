@@ -24,7 +24,6 @@
 
   onMount(() => {
     checkAdmin();
-    
   });
 </script>
 
@@ -41,7 +40,7 @@
     {#if $isAdmin}
       <Link to="/admin">Admin</Link>
     {/if}
-    <Link to="/" on:click={logOut}>Sign Out</Link>
+    <Link to="/" onclick={logOut}>Sign Out</Link>
   </div>
 </nav>
 

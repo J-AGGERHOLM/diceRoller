@@ -1,27 +1,25 @@
 <script>
   import { onMount } from 'svelte';
   import { fetchGet, fetchDelete } from '../../util/fetchUtil';
-  import { getUsers, updateUser, removeUser, setUsers } from '../../stores/userstore.svelte';
+  import { users, currentUser } from '../../stores/userstore.svelte';
   import UserModal from '../UserModal/UserModal.svelte';
   import EditUserModal from '../EditUserModal/EditUserModal.svelte';
-  import { setUser } from '../../stores/userstore.svelte';
-
   let showModal = $state(false);
   let showEditModal = $state(false);
 
   onMount(async () => {
     const data = await fetchGet('/users');
-    setUsers(data);
+    users.set(data);
   });
 
   async function deleteUser(userID) {
     await fetchDelete(`/users/${userID}`);
-    removeUser(userID);
+    users.update((currentUser) => currentUser.filter((user) => user.id !== userID));
   }
 
   async function openEditModal(userID) {
     const newUser = await fetchGet(`/users/${userID}`);
-    setUser(newUser[0]);
+    currentUser.set(newUser[0]);
     showEditModal = true;
   }
 </script>
@@ -43,7 +41,7 @@
       </tr>
     </thead>
     <tbody>
-      {#each getUsers() as user}
+      {#each $users as user}
         <tr class="table-users">
           <td>{user.id}</td>
           <td>{user.username}</td>

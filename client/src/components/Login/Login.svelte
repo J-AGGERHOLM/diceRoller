@@ -21,7 +21,7 @@
 </script>
 
 <div id="loginCard" class="login-card">
-  <form on:submit={handleLogin}>
+  <form onsubmit={handleLogin}>
     <label for="username">Username</label>
     <input
       type="text"

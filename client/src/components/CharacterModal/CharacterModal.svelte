@@ -1,6 +1,7 @@
 <script>
   import { raceList, classList } from '../../data/characterData.js';
-  import { fetchPost } from '../../util/fetchUtil.js';
+  import { fetchGet, fetchPost } from '../../util/fetchUtil.js';
+  import { characters } from '../../stores/characterStore.js';
 
   let { showModal = $bindable(), name = '', class_name = '', race = '', level = 1 } = $props();
 
@@ -12,9 +13,10 @@
 
   async function Save(event) {
     event.preventDefault();
-    fetchPost('/characters', { name, race, class_name, level });
+    await fetchPost('/characters', { name, race, class_name, level });
+    const result = await fetchGet('/characters');
+    characters.set(result);
     dialog.close();
-    window.location.reload();
   }
 </script>
 

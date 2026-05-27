@@ -1,9 +1,8 @@
 <script>
-  import { derived } from 'svelte/store';
   import { character } from '../../stores/characterStore';
   import { calculateModifier, calculateHitpoints } from '../../util/dndCalculations.js';
   import { fetchPut } from '../../util/fetchUtil';
-  import { classList, raceList, abilityList, saveList } from '../../data/characterData';
+  import { classList, raceList, abilityList } from '../../data/characterData';
 
   // ============== is edit mode ============== //
   let editMode = $state(false);
@@ -103,47 +102,34 @@
   <div class="stat-bar">
     <div class="stat hp">
       <span class="stat-label">HP</span>
-      <span>{maxHitpoints}</span>
-    </div>
-    <div class="stat ac">
-      <span class="stat-label">AC</span>
+      <span class="stat-value">{maxHitpoints}</span>
     </div>
   </div>
 
   <!-- Ability scoers -->
-  <h4>ABILITY SCORES</h4>
-  {#each abilityList as ability}
-    <div class="ability-row">
-      <span class="ability-name">{ability.name}</span>
+  <div class="ability-score-overview">
+    <h4>ABILITY SCORES</h4>
+    {#each abilityList as ability}
+      <div class="ability-row">
+        <span class="ability-name">{ability.name}</span>
 
-      {#if editMode}
-        <input class="ability-input-display" bind:value={characterEdits[ability.key]} />
-      {:else}
-        <span class="ability-input-display">
-          {$character[ability.key] ?? '---'}
-        </span>
-      {/if}
-      <span class="racial-bonus">{selectedRace?.bonuses?.[ability.key] ?? 0}</span>
-      <span class="modifier"
-        >{calculateModifier(
-          $character[ability.key],
-          selectedRace?.bonuses?.[ability.key] ?? 0,
-        )}</span
-      >
-    </div>
-  {/each}
-
-  <!-- Saving Throsw -->
-  <h4>SAVING THROWS</h4>
-  {#each saveList as save}
-    <div class="save-row">
-      <span class="proficiency-toggle"></span>
-      <span class="save-name">{save.name}</span>
-      <span class="save-mod"
-        >{calculateModifier($character[save.key], selectedRace?.bonuses?.[save.key] ?? 0)}</span
-      >
-    </div>
-  {/each}
+        {#if editMode}
+          <input class="ability-input-display" bind:value={characterEdits[ability.key]} />
+        {:else}
+          <span class="ability-input-display">
+            {$character[ability.key] ?? '---'}
+          </span>
+        {/if}
+        <span class="racial-bonus">{selectedRace?.bonuses?.[ability.key] ?? 0}</span>
+        <span class="modifier"
+          >{calculateModifier(
+            $character[ability.key],
+            selectedRace?.bonuses?.[ability.key] ?? 0,
+          )}</span
+        >
+      </div>
+    {/each}
+  </div>
 </div>
 
 <style>
@@ -199,7 +185,6 @@
 
   .display label {
     display: block;
-    font-size: 0.65rem;
     color: #666;
     text-transform: uppercase;
     letter-spacing: 0.5px;
@@ -219,50 +204,49 @@
   }
 
   .display-value {
-    font-size: 0.85rem;
+    font-size: large;
     font-weight: 600;
     color: white;
     display: block;
     padding: 2px 0;
   }
 
-  /* ---- HP / AC bar ---- */
+  /* ---- HP ---- */
   .stat-bar {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     gap: 6px;
+    padding: 6px 12px;
   }
 
   .stat {
     border-radius: 6px;
     padding: 6px;
     text-align: center;
+    width: 33%;
   }
 
   .hp {
-    background-color: #7f1d1d;
-  }
-  .ac {
-    background-color: #1e3a5f;
+    background-color: #8f1e1e;
   }
 
   .stat-label {
     display: block;
-    font-size: 0.6rem;
+    font-size: large;
     color: #ccc;
     text-transform: uppercase;
-    letter-spacing: 1px;
+    padding-bottom: 12px;
   }
 
   .stat-value {
-    font-size: 1rem;
+    font-size: x-large;
     font-weight: bold;
   }
 
   /* ---- Section headers ---- */
   h4 {
     margin: 0;
-    font-size: 0.65rem;
     color: #555;
     letter-spacing: 2px;
     text-transform: uppercase;
@@ -271,27 +255,32 @@
   }
 
   /* ---- Ability rows ---- */
+
+  .ability-score-overview {
+    padding: 6px 12px;
+  }
   .ability-row {
     display: flex;
     align-items: center;
     gap: 6px;
     padding: 3px 8px;
+    margin-top: 18px;
     background-color: #1e1e3a;
     border-radius: 4px;
   }
 
   .ability-name {
     flex: 1;
-    font-size: 0.75rem;
+    font-size: large;
     color: #aaa;
   }
 
   .ability-input-display {
-    width: 32px;
+    width: 33%;
     text-align: center;
-    font-size: 0.85rem;
+    font-size: large;
     font-weight: bold;
-    background-color: #1e1e3a;
+    background-color: #2c2c3f;
     border: 1px solid #2a2a4a;
     border-radius: 4px;
     color: white;
@@ -299,59 +288,19 @@
   }
 
   .racial-bonus {
-    width: 24px;
     text-align: center;
-    font-size: 0.75rem;
+    font-size: x-large;
     color: #a855f7;
     font-weight: 600;
+    padding-left: 6px;
+    padding-right: 6px;
   }
 
   .modifier {
-    width: 32px;
     text-align: center;
-    font-size: 0.85rem;
+    font-size: x-large;
     font-weight: bold;
-    padding: 2px 4px;
-    border-radius: 4px;
-    background-color: #0f0f1e;
-    border: 1px solid #2a2a4a;
-    color: white;
-  }
-
-  /* ---- Saving throw rows ---- */
-  .save-row {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    padding: 2px 8px;
-    border-radius: 4px;
-  }
-
-  .save-row:nth-child(odd) {
-    background-color: #1a1a30;
-  }
-
-  .proficiency-toggle {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    border: 1px solid #444;
-    background-color: #0f0f1e;
-    flex-shrink: 0;
-  }
-
-  .save-name {
-    flex: 1;
-    font-size: 0.75rem;
-    color: #aaa;
-  }
-
-  .save-mod {
-    width: 32px;
-    text-align: center;
-    font-size: 0.85rem;
-    font-weight: bold;
-    padding: 2px 4px;
+    padding: 6px 12px;
     border-radius: 4px;
     background-color: #0f0f1e;
     border: 1px solid #2a2a4a;

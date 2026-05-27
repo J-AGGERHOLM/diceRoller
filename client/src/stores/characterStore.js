@@ -14,3 +14,5 @@ export const character = writable({
   wis_score: 14,
   cha_score: 11,
 });
+
+export const characters = writable([]);

@@ -20,21 +20,54 @@
     await diceBox.init();
   });
 
-  function countDice(selectedDice) {
-    const counts = {};
-    selectedDice.forEach((die) => {
-      counts[die.label] = (counts[die.label] || 0) + 1;
+  function countDice() {
+    const diceStringArray = [];
+
+    let d4Count = $selectedDice.filter((die) => die.label === 'd4').length;
+    let d6Count = $selectedDice.filter((die) => die.label === 'd6').length;
+    let d8Count = $selectedDice.filter((die) => die.label === 'd8').length;
+    let d10Count = $selectedDice.filter((die) => die.label === 'd10').length;
+    let d12Count = $selectedDice.filter((die) => die.label === 'd12').length;
+    let d20Count = $selectedDice.filter((die) => die.label === 'd20').length;
+    let d100Count = $selectedDice.filter((die) => die.label === 'd100').length;
+
+    if (d4Count > 0) {
+      diceStringArray.push(`${d4Count}d4`);
+    }
+
+    if (d6Count > 0) {
+      diceStringArray.push(`${d6Count}d6`);
+    }
+
+    if (d8Count > 0) {
+      diceStringArray.push(`${d8Count}d8`);
+    }
+
+    if (d10Count > 0) {
+      diceStringArray.push(`${d10Count}d10`);
+    }
+
+    if (d12Count > 0) {
+      diceStringArray.push(`${d12Count}d12`);
+    }
+
+    if (d20Count > 0) {
+      diceStringArray.push(`${d20Count}d20`);
+    }
+
+    if (d100Count > 0) {
+      diceStringArray.push(`${d100Count}d100`);
+    }
+    return diceStringArray;
+  }
+
+  function calculateResult(results) {
+    let total = 0;
+    results.forEach((result) => {
+      total += result.value;
     });
-    return counts;
-  }
 
-  function parceForDiceBox(counts) {
-    return Object.entries(counts).map(([label, count]) => `${count}${label}`);
-  }
-
-  function calculateResults(resultArray) {
-    const newArray = resultArray.map((result) => result.value);
-    return newArray.reduce((acc, number) => acc + number, 0);
+    return total;
   }
 
   function rollResultToChat() {
@@ -45,11 +78,8 @@
     resultDisplay = '';
     if ($selectedDice.length === 0) return;
 
-    const counts = countDice($selectedDice);
-    const parcedArray = parceForDiceBox(counts);
-
-    const results = await diceBox.roll(parcedArray);
-    resultDisplay = calculateResults(results);
+    const results = await diceBox.roll(countDice());
+    resultDisplay = calculateResult(results).toString();
     rollResultToChat();
   }
 </script>

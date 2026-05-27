@@ -1,35 +1,28 @@
 <script>
   import { fetchPut, fetchGet } from '../../util/fetchUtil';
-  import { updateUser } from '../../stores/userstore.svelte';
-  import { setUser, getUser } from '../../stores/userstore.svelte';
+  import { users, currentUser } from '../../stores/userstore.svelte';
 
-  let { showEditModal = $bindable(), user = null } = $props();
-
-  //because i have dependencies of the user being intantiated, we conditionally render the modal
-  $effect(() => {
-    if (showEditModal) {
-      user = getUser();
-    }
-  });
+  let { showEditModal = $bindable() } = $props();
 
   let dialog = $state();
 
-  //only render the dialog if it both user and dialog exists
+  //only render the dialog if dialog exists
   $effect(() => {
-    if (user && dialog) {
+    if (showEditModal && dialog) {
       dialog.showModal();
     }
   });
 
   async function SaveUpdate(event) {
     event.preventDefault();
-    await fetchPut(`/users/${user.id}`, user);
-    updateUser(user.id, user);
+    await fetchPut(`/users/${$currentUser.id}`, $currentUser);
+    const userIndex = $users.findIndex((user) => user.id === $currentUser.id);
+    $users[userIndex] = $currentUser;
     dialog.close();
   }
 </script>
 
-{#if user}
+{#if showEditModal}
   <dialog
     class="modal-container"
     bind:this={dialog}
@@ -45,11 +38,11 @@
     <h4>Edit User</h4>
     <form class="content">
       <label>Username</label>
-      <input type="text" bind:value={user.username} />
+      <input type="text" bind:value={$currentUser.username} />
       <label>Password</label>
-      <input type="password" bind:value={user.password} />
+      <input type="password" bind:value={$currentUser.password} />
       <label>Role</label>
-      <select bind:value={user.role}>
+      <select bind:value={$currentUser.role}>
         <option value="" disabled> Select a Role</option>
         <option value="User"> User</option>
         <option value="Admin"> Admin</option>

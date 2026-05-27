@@ -4,13 +4,13 @@
   import { classList } from '../data/characterData';
   import { fetchGet } from '../util/fetchUtil';
   import { onMount } from 'svelte';
+  import { characters } from '../stores/characterStore';
 
-  let characters = $state([]);
   let showModal = $state(false);
 
   onMount(async () => {
     const data = await fetchGet('/characters/');
-    characters = data;
+    characters.set(data);
   });
 
   function getClassColor(className) {
@@ -28,7 +28,7 @@
     </div>
     <div class="divider"></div>
     <div class="cards-container">
-      {#each characters as character}
+      {#each $characters as character}
         <div style="--class-color: {getClassColor(character.class_name)}">
           <CharacterCard {character}></CharacterCard>
         </div>
@@ -54,12 +54,10 @@
   }
 
   .cards-container {
-    display: flex;
-    flex-direction: row;
-    align-items: start;
-    flex-wrap: wrap;
-    gap: 0.5%;
-    margin-bottom: 10px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    width: 100%;
   }
 
   .page-header {
