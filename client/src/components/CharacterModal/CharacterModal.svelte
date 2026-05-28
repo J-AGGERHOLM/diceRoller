@@ -28,28 +28,29 @@
     if (e.target === dialog) dialog.close();
   }}
 >
-  <button class="close-btn" onclick={() => dialog.close()}><i class="fa-solid fa-xmark"></i></button
+  <button title="close" class="close-btn" onclick={() => dialog.close()}
+    ><i class="fa-solid fa-xmark"></i></button
   >
   <h4>New Character</h4>
   <form class="content">
-    <label>Name</label>
-    <input type="text" bind:value={name} placeholder="Character Name" />
-    <label>Race</label>
-    <select bind:value={race}>
+    <label for="nameInput">Name</label>
+    <input id="nameInput" type="text" bind:value={name} placeholder="Character Name" />
+    <label for="raceInput">Race</label>
+    <select id="raceInput" bind:value={race}>
       <option value="" disabled>Select a race</option>
       {#each raceList as race}
         <option value={race.name}>{race.name}</option>
       {/each}
     </select>
-    <label>Class</label>
-    <select bind:value={class_name}>
+    <label for="classInput">Class</label>
+    <select id="classInput" bind:value={class_name}>
       <option value="" disabled>Select a class</option>
       {#each classList as class_name}
         <option value={class_name.name}>{class_name.name}</option>
       {/each}
     </select>
-    <label>level</label>
-    <input placeholder="Level" bind:value={level} />
+    <label for="levelInput">level</label>
+    <input id="levelInput" placeholder="Level" bind:value={level} />
     <div class="options-row">
       <button type="submit" class="save-btn" onclick={Save}>Save</button>
     </div>

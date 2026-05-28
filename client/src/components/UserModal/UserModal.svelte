@@ -27,17 +27,18 @@
     if (e.target === dialog) dialog.close();
   }}
 >
-  <button class="close-btn" onclick={() => dialog.close()}><i class="fa-solid fa-xmark"></i></button
+  <button title="close" class="close-btn" onclick={() => dialog.close()}
+    ><i class="fa-solid fa-xmark"></i></button
   >
 
   <h4>New User</h4>
   <form class="content">
-    <label>Username</label>
-    <input type="text" bind:value={username} placeholder="Username" />
-    <label>Password</label>
-    <input type="password" bind:value={password} placeholder="Password" />
-    <label>Role</label>
-    <select bind:value={role}>
+    <label for="usernameInput">Username</label>
+    <input id="usernameInput" type="text" bind:value={username} placeholder="Username" />
+    <label for="passwordInput">Password</label>
+    <input id="passwordInput" type="password" bind:value={password} placeholder="Password" />
+    <label for="roleInput">Role</label>
+    <select id="roleInput" bind:value={role}>
       <option value="" disabled> Select a Role</option>
       <option value="User"> User</option>
       <option value="Admin"> Admin</option>
