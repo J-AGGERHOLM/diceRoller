@@ -37,11 +37,3 @@ export const abilityList = [
   { key: 'cha_score', name: 'Charisma' },
 ];
 
-export const saveList = [
-  { key: 'str_score', name: 'STR Save' },
-  { key: 'dex_score', name: 'DEX Save' },
-  { key: 'con_score', name: 'CON Save' },
-  { key: 'int_score', name: 'INT Save' },
-  { key: 'wis_score', name: 'WIS Save' },
-  { key: 'cha_score', name: 'CHA Save' },
-];

@@ -14,7 +14,8 @@
 
   async function deleteUser(userID) {
     await fetchDelete(`/users/${userID}`);
-    users.update((currentUser) => currentUser.filter((user) => user.id !== userID));
+    const updatedUsers = $users.filter((user) => user.id !== userID);
+    users.set(updatedUsers);
   }
 
   async function openEditModal(userID) {

@@ -39,7 +39,6 @@ router.post('/auth/login', async (req, res) => {
 
   if (isMatch) {
     req.session.loggedIn = true;
-    console.log(req.session);
 
     // =============== email part ===============//
     const info = await transporter.sendMail({
@@ -50,7 +49,6 @@ router.post('/auth/login', async (req, res) => {
       html: `<b>Hi ${username}</b>, you just logged in.`,
     });
 
-    console.log('Preview URL: %s', getPreviewUrl(info));
     // =============== email part ends ===============//
 
     res.status(200).send({ ok: true, message: "You're logged in" });

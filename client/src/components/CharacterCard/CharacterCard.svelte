@@ -1,7 +1,7 @@
 <script>
   import { fetchDelete, fetchGet } from '../../util/fetchUtil';
   import { character as chosenCharacter, characters } from '../../stores/characterStore';
-  import { Link, navigate } from 'svelte-routing';
+  import { navigate } from 'svelte-routing';
 
   let { character } = $props();
 
@@ -12,9 +12,8 @@
 
   async function deleteCharacter(characterId) {
     fetchDelete(`/characters/${characterId}`);
-    characters.update((currentCharacters) =>
-      currentCharacters.filter((character) => character.id !== characterId),
-    );
+    const updatedCharacters = $characters.filter((character) => (character.id = characterId));
+    characters.set(updatedCharacters);
   }
 
   async function chooseCharacter() {
