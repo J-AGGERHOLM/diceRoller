@@ -50,10 +50,10 @@
           <td>{user.role}</td>
           <td>
             <div class="user-btns">
-              <button onclick={() => deleteUser(user.id)} class="delete-btn"
+              <button title="delete" onclick={() => deleteUser(user.id)} class="delete-btn"
                 ><i class="fa-regular fa-trash-can"></i></button
               >
-              <button class="edit-btn" onclick={() => openEditModal(user.id)}
+              <button title="edit" class="edit-btn" onclick={() => openEditModal(user.id)}
                 ><i class="fa-solid fa-pen"></i></button
               >
             </div>

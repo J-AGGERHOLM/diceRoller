@@ -25,7 +25,7 @@
 <div class="character-card">
   <div class="options-row">
     <span class="character-class">{character.class_name}</span>
-    <button class="delete-btn" onclick={() => deleteCharacter(character.id)}
+    <button title="delete" class="delete-btn" onclick={() => deleteCharacter(character.id)}
       ><i class="fa-regular fa-trash-can"></i></button
     >
   </div>
