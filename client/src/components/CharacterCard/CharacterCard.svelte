@@ -12,7 +12,7 @@
 
   async function deleteCharacter(characterId) {
     fetchDelete(`/characters/${characterId}`);
-    const updatedCharacters = $characters.filter((character) => (character.id = characterId));
+    const updatedCharacters = $characters.filter((character) => character.id !== characterId);
     characters.set(updatedCharacters);
   }
 
