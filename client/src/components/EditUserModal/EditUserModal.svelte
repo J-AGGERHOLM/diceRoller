@@ -31,18 +31,18 @@
       if (e.target === dialog) dialog.close();
     }}
   >
-    <button class="close-btn" onclick={() => dialog.close()}
+    <button title="close" class="close-btn" onclick={() => dialog.close()}
       ><i class="fa-solid fa-xmark"></i></button
     >
 
     <h4>Edit User</h4>
     <form class="content">
-      <label>Username</label>
-      <input type="text" bind:value={$currentUser.username} />
-      <label>Password</label>
-      <input type="password" bind:value={$currentUser.password} />
-      <label>Role</label>
-      <select bind:value={$currentUser.role}>
+      <label for="usernameInput">Username</label>
+      <input id="usernameInput" type="text" bind:value={$currentUser.username} />
+      <label for="passwordInput">Password</label>
+      <input id="passwordInput" type="password" bind:value={$currentUser.password} />
+      <label for="roleInput">Role</label>
+      <select id="roleInput" bind:value={$currentUser.role}>
         <option value="" disabled> Select a Role</option>
         <option value="User"> User</option>
         <option value="Admin"> Admin</option>
