@@ -41,7 +41,7 @@
           class="die"
           class:selected={isSelected(die)}
           style="--die-color: {die.color}"
-          on:click={() => {
+          onclick={() => {
             addDie(die);
             displayCount(die);
           }}

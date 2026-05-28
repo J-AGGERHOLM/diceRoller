@@ -1,8 +1,8 @@
-import "dotenv/config"
-import db from "./connection.js";
-import { hashPassword } from "../util/bcryptCompare.js";
+import 'dotenv/config';
+import db from './connection.js';
+import { hashPassword } from '../util/bcryptCompare.js';
 
-const deleteMode = process.argv.includes("--delete");
+const deleteMode = process.argv.includes('--delete');
 
 if (deleteMode) {
   await db.execute(`DROP TABLE IF EXISTS characters;`);
@@ -52,26 +52,27 @@ if (deleteMode) {
 
   //this was called parameterizing a query (?)
   //to prevent SQL injections.
-  await db
-    .execute(`INSERT INTO users (username, password, role) VALUES (?, ?, ?)`,
-    ['admin01', hashedPassword, 'Admin']
-    );
-  await db
-    .execute(`INSERT INTO users (username, password, role) VALUES (?, ?, ?)`,
-    ['user01', hashedPassword, 'User']
-    );
-
+  await db.execute(`INSERT INTO users (username, password, role) VALUES (?, ?, ?)`, [
+    'admin01',
+    hashedPassword,
+    'Admin',
+  ]);
+  await db.execute(`INSERT INTO users (username, password, role) VALUES (?, ?, ?)`, [
+    'user01',
+    hashedPassword,
+    'User',
+  ]);
 
   //seeding character entries
   await db.execute(
-  `INSERT INTO characters (user_id, name, level, race, class_name, str_score, dex_score, con_score, int_score, wis_score, cha_score)
+    `INSERT INTO characters (user_id, name, level, race, class_name, str_score, dex_score, con_score, int_score, wis_score, cha_score)
    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-  [1, 'Origrin Doomhammer', 1, 'Human', 'Fighter', 15, 12, 13, 8, 14, 11]
+    [1, 'Origrin Doomhammer', 1, 'Human', 'Fighter', 15, 12, 13, 8, 14, 11],
   );
 
   await db.execute(
-  `INSERT INTO characters (user_id, name, level, race, class_name, str_score, dex_score, con_score, int_score, wis_score, cha_score)
+    `INSERT INTO characters (user_id, name, level, race, class_name, str_score, dex_score, con_score, int_score, wis_score, cha_score)
    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-  [1, 'Gorrum Ashveil', 5, 'Dwarf', 'Cleric', 14, 8, 16, 10, 17, 9]
+    [1, 'Gorrum Ashveil', 5, 'Dwarf', 'Cleric', 14, 8, 16, 10, 17, 9],
   );
 }

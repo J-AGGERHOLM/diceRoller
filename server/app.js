@@ -111,7 +111,6 @@ app.get("/{*splat}", (req, res) => {
 });
 
 app.all("/{*splat}", (req, res) => {
-  console.log(req.method);
   res.send({ errorMessage: `the route for ${req.path} and the HTTP method ${req.method} does not exist` });
 });
 
