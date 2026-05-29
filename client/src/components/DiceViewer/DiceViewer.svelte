@@ -4,6 +4,9 @@
   import { selectedDice, clearDice } from '../../stores/selectedDieStore';
   import { socket } from '../../stores/socketStore';
   import { character } from '../../stores/characterStore';
+  import { diceColor, diceTheme, diceOptions } from '../../stores/diceStore';
+  import DropDownMenu from '../DropDownMenu/DropDownMenu.svelte';
+
   let diceBox;
   let resultDisplay = $state('');
 
@@ -15,10 +18,19 @@
       assetPath: '/assets/dice-box/',
       scale: 10,
       offscreen: false,
-      theme: 'default',
+      theme: $diceTheme,
+      themeColor: $diceColor,
     });
     await diceBox.init();
   });
+
+  function updateDiceApperance() {
+    diceBox.updateConfig({
+      theme: $diceTheme,
+      themeColor: $diceColor,
+      scale: 10,
+    });
+  }
 
   function countDice() {
     const diceStringArray = [];
@@ -85,6 +97,7 @@
 </script>
 
 <div class="viewer">
+  <DropDownMenu {updateDiceApperance}></DropDownMenu>
   <h4 class="result-display">{resultDisplay}</h4>
   <div id="dice-box" class="dice-box"></div>
   <div class="button-row">
