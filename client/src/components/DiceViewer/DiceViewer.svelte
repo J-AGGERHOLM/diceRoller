@@ -5,7 +5,7 @@
   import { socket } from '../../stores/socketStore';
   import { character } from '../../stores/characterStore';
   import { diceColor, diceTheme, diceOptions } from '../../stores/diceStore';
-  import diceRainbow from '../../assets/dice_rainbow.png';
+  import DropDownMenu from '../DropDownMenu/DropDownMenu.svelte';
 
   let diceBox;
   let resultDisplay = $state('');
@@ -24,12 +24,11 @@
     await diceBox.init();
   });
 
-  function openDiceOptions() {}
-
-  function setDiceColor() {
+  function updateDiceApperance() {
     diceBox.updateConfig({
       theme: $diceTheme,
       themeColor: $diceColor,
+      scale: 10,
     });
   }
 
@@ -98,13 +97,10 @@
 </script>
 
 <div class="viewer">
-  <button title="customDiceBtn" class="customDiceBtn" onclick={openDiceOptions}
-    ><i class="fa-solid fa-angle-down"></i></button
-  >
+  <DropDownMenu {updateDiceApperance}></DropDownMenu>
   <h4 class="result-display">{resultDisplay}</h4>
   <div id="dice-box" class="dice-box"></div>
   <div class="button-row">
-    <input type="color" bind:value={$diceColor} onchange={setDiceColor} />
     <button class="roll-btn" onclick={rollDce}>ROLL</button>
     <button class="clear-dice" onclick={clearDice}>Clear Dice</button>
   </div>
@@ -185,18 +181,5 @@
     text-shadow:
       2px 2px 8px rgba(0, 0, 0, 0.9),
       0 0 20px rgba(168, 85, 247, 0.6);
-  }
-
-  .btnImage {
-    height: 50px;
-  }
-
-  .customDiceBtn {
-    background: #0f0f1a00;
-    border: none;
-  }
-
-  .customDiceBtn:hover {
-    scale: 1.2;
   }
 </style>

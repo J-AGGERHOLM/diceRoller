@@ -4,14 +4,4 @@ export const diceColor = writable('#bb2c2c');
 
 export const diceTheme = writable('default');
 
-export const diceOptions = [
-  'default',
-  'smooth',
-  'rust',
-  'rock',
-  'gemstoneMarple',
-  'gemstone',
-  'wooden',
-  'diceOfRolling',
-  'blueGreenMetal',
-];
+export const diceOptions = ['default', 'rust', 'rock', 'gemstone', 'wooden', 'blueGreenMetal'];
