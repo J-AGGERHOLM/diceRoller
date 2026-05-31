@@ -57,7 +57,7 @@ router.post('/characters', async (req, res) => {
     ],
   );
 
-  res.send({ data: `${name} added to the database` });
+  res.status(200).send({ ok: true, message: `${name} added to the database` });
 });
 
 //update character
@@ -94,7 +94,7 @@ router.put('/characters/:characterid', async (req, res) => {
     ],
   );
 
-  res.send({ data: `${name} has been updated` });
+  res.status(200).send({ ok: true, message: `${name} has been updated` });
 });
 
 //delete character:
@@ -103,7 +103,7 @@ router.delete('/characters/:characterid', async (req, res) => {
 
   await db.execute(`DELETE FROM characters WHERE id = ? `, [characterid]);
 
-  res.send({ data: `${characterid} has been deleted` });
+  res.status(200).send({ ok: true, message: `${characterid} has been deleted` });
 });
 
 export default router;

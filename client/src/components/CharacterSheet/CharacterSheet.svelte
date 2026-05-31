@@ -3,6 +3,7 @@
   import { calculateModifier, calculateHitpoints } from '../../util/dndCalculations.js';
   import { fetchPut } from '../../util/fetchUtil';
   import { classList, raceList, abilityList } from '../../data/characterData';
+  import toastr from 'toastr';
 
   // ============== is edit mode ============== //
   let editMode = $state(false);
@@ -24,9 +25,14 @@
   );
 
   // ============== functions ============== //
-  function saveEdits() {
+  async function saveEdits() {
     character.set(characterEdits);
-    fetchPut(`/characters/${$character.id}`, characterEdits);
+    const result = await fetchPut(`/characters/${$character.id}`, characterEdits);
+    if (result.ok) {
+      toastr.info(result.message, 'success');
+    } else {
+      toastr.warning(result.message, 'error');
+    }
     editMode = false;
   }
 </script>
@@ -52,18 +58,23 @@
   <!-- Character info fields -->
   <div class="info-grid">
     <div class="display">
-      <label>Name</label>
+      <label for="nameInput">Name</label>
       {#if editMode}
-        <input type="text" bind:value={characterEdits.name} placeholder="Character name" />
+        <input
+          id="nameInput"
+          type="text"
+          bind:value={characterEdits.name}
+          placeholder="Character name"
+        />
       {:else}
         <span class="display-value">{$character?.name || '—'}</span>
       {/if}
     </div>
 
     <div class="display">
-      <label>Class</label>
+      <label for="classInput">Class</label>
       {#if editMode}
-        <select bind:value={characterEdits.class_name}>
+        <select id="classInput" bind:value={characterEdits.class_name}>
           <option value="" disabled>Select a class</option>
           {#each classList as classOption}
             <option value={classOption.name}>{classOption.name}</option>
@@ -75,9 +86,9 @@
     </div>
 
     <div class="display">
-      <label>Race</label>
+      <label for="raceInput">Race</label>
       {#if editMode}
-        <select bind:value={characterEdits.race}>
+        <select id="raceInput" bind:value={characterEdits.race}>
           <option value="" disabled>Select a race</option>
           {#each raceList as race}
             <option value={race.name}>{race.name}</option>
@@ -89,9 +100,9 @@
     </div>
 
     <div class="display">
-      <label>Level</label>
+      <label for="levelInput">Level</label>
       {#if editMode}
-        <input placeholder="level" bind:value={characterEdits.level} />
+        <input id="levelInput" placeholder="level" bind:value={characterEdits.level} />
       {:else}
         <span class="display-value">{$character?.level || '—'}</span>
       {/if}
@@ -224,10 +235,9 @@
     border-radius: 6px;
     padding: 6px;
     text-align: center;
-    width: 33%;
-  }
-
-  .hp {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
     background-color: #8f1e1e;
   }
 
