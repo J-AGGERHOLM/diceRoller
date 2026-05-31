@@ -1,6 +1,6 @@
 <script>
   import { fetchPost, fetchGet } from '../../util/fetchUtil';
-  import { users } from '../../stores/userstore.svelte';
+  import { users } from '../../stores/userstore';
 
   let { showModal = $bindable(), username = '', password = '', role = '' } = $props();
 

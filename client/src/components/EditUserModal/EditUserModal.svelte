@@ -1,6 +1,6 @@
 <script>
   import { fetchPut, fetchGet } from '../../util/fetchUtil';
-  import { users, currentUser } from '../../stores/userstore.svelte';
+  import { users, currentUser } from '../../stores/userstore';
 
   let { showEditModal = $bindable() } = $props();
 
@@ -19,7 +19,7 @@
 
     const userIndex = $users.findIndex((user) => user.id === $currentUser.id);
     $users[userIndex] = $currentUser;
-    
+
     dialog.close();
   }
 </script>

@@ -1,7 +1,7 @@
 <script>
   import { onMount } from 'svelte';
   import { fetchGet, fetchDelete } from '../../util/fetchUtil';
-  import { users, currentUser } from '../../stores/userstore.svelte';
+  import { users, currentUser } from '../../stores/userstore';
   import UserModal from '../UserModal/UserModal.svelte';
   import EditUserModal from '../EditUserModal/EditUserModal.svelte';
   let showModal = $state(false);
