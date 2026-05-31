@@ -8,12 +8,6 @@ export async function fetchGet(endpoint) {
     });
     const result = await response.json();
 
-    if (result.ok) {
-      toastr.info(result.message, 'succes');
-    } else {
-      toastr.warning(result.message, 'warning');
-    }
-
     return result;
   } catch (error) {
     toastr.error(error, 'error');

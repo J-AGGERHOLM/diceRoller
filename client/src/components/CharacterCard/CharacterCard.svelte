@@ -2,7 +2,6 @@
   import { fetchDelete, fetchGet } from '../../util/fetchUtil';
   import { character as chosenCharacter, characters } from '../../stores/characterStore';
   import { navigate } from 'svelte-routing';
-  import toastr from 'toastr';
 
   let { character } = $props();
 
@@ -12,13 +11,7 @@
   }
 
   async function deleteCharacter(characterId) {
-    const result = await fetchDelete(`/characters/${characterId}`);
-
-    if (result.ok) {
-      toastr.info(result.message, 'success');
-    } else {
-      toastr.warning(result.message, 'error');
-    }
+    await fetchDelete(`/characters/${characterId}`);
 
     const updatedCharacters = $characters.filter((character) => character.id !== characterId);
     characters.set(updatedCharacters);
