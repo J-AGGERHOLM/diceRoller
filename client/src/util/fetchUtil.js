@@ -1,13 +1,22 @@
 import { BASE_URL } from '../stores/storesConfig';
+import toastr from 'toastr';
 
 export async function fetchGet(endpoint) {
   try {
     const response = await fetch(`${BASE_URL}${endpoint}`, {
       credentials: 'include',
     });
-    return await response.json();
+    const result = await response.json();
+
+    if (result.ok) {
+      toastr.info(result.message, 'succes');
+    } else {
+      toastr.warning(result.message, 'warning');
+    }
+
+    return result;
   } catch (error) {
-    console.log(error);
+    toastr.error(error, 'error');
   }
 }
 
@@ -21,9 +30,17 @@ export async function fetchPost(endpoint, body) {
       },
       body: JSON.stringify(body),
     });
-    return await response.json();
+    const result = await response.json();
+
+    if (result.ok) {
+      toastr.info(result.message, 'succes');
+    } else {
+      toastr.warning(result.message, 'warning');
+    }
+
+    return result;
   } catch (error) {
-    console.log(error);
+    toastr.error(error, 'error');
   }
 }
 
@@ -37,9 +54,17 @@ export async function fetchPut(endpoint, body) {
       },
       body: JSON.stringify(body),
     });
-    return await response.json();
+    const result = await response.json();
+
+    if (result.ok) {
+      toastr.info(result.message, 'succes');
+    } else {
+      toastr.warning(result.message, 'warning');
+    }
+
+    return result;
   } catch (error) {
-    console.log(error);
+    toastr.error(error, 'error');
   }
 }
 
@@ -52,8 +77,16 @@ export async function fetchDelete(endpoint) {
         'Content-Type': 'application/json',
       },
     });
-    return await response.json();
+    const result = await response.json();
+
+    if (result.ok) {
+      toastr.info(result.message, 'succes');
+    } else {
+      toastr.warning(result.message, 'warning');
+    }
+
+    return result;
   } catch (error) {
-    console.log(error);
+    toastr.error(error, 'error');
   }
 }

@@ -2,7 +2,6 @@
   import { raceList, classList } from '../../data/characterData.js';
   import { fetchGet, fetchPost } from '../../util/fetchUtil.js';
   import { characters } from '../../stores/characterStore.js';
-  import toastr from 'toastr';
 
   let { showModal = $bindable(), name = '', class_name = '', race = '', level = 1 } = $props();
 
@@ -14,16 +13,11 @@
 
   async function Save(event) {
     event.preventDefault();
-    const result = await fetchPost('/characters', { name, race, class_name, level });
-
-    if (result.ok) {
-      toastr.info(result.message, 'success');
-    } else {
-      toastr.warning(result.message, 'error');
-    }
+    await fetchPost('/characters', { name, race, class_name, level });
 
     const newCharacters = await fetchGet('/characters');
     characters.set(newCharacters);
+
     dialog.close();
   }
 </script>

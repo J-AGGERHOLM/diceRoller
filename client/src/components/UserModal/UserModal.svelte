@@ -13,8 +13,10 @@
   async function Save(event) {
     event.preventDefault();
     await fetchPost('/users', { username, password, role });
-    const result = await fetchGet('/users');
-    users.set(result);
+
+    const updatedUsers = await fetchGet('/users');
+    users.set(updatedUsers);
+
     dialog.close();
   }
 </script>

@@ -16,8 +16,10 @@
   async function SaveUpdate(event) {
     event.preventDefault();
     await fetchPut(`/users/${$currentUser.id}`, $currentUser);
+
     const userIndex = $users.findIndex((user) => user.id === $currentUser.id);
     $users[userIndex] = $currentUser;
+    
     dialog.close();
   }
 </script>

@@ -31,7 +31,9 @@ router.post('/users', async (req, res) => {
     [username, hashedPassword, role],
   );
 
-  res.send({ data: 'user has been added to the database' });
+  res.status(200).send({ ok: true, message: 'User has been added to the database' });
+  //res.status(403).send({ ok: false, message: 'Username is already taken' });
+  //res.status(400).send({ ok: false, message: 'Something went wrong on the server, try again.' });
 });
 
 router.put('/users/:userid', async (req, res) => {
@@ -46,14 +48,15 @@ router.put('/users/:userid', async (req, res) => {
     userid,
   ]);
 
-  res.send({ data: 'user was updated' });
+  res.status(200).send({ ok: true, message: `${username} user was updated` });
+  res.status(400).send({ ok: false, message: 'Something went wrong on the server, try again.' });
 });
 
 router.delete('/users/:userid', async (req, res) => {
   const { userid } = req.params;
 
   await db.execute(`DELETE FROM users WHERE id = ?`, [userid]);
-  res.send({ data: 'user was deleted' });
+  res.status(200).send({ ok: true, data: 'user was deleted' });
 });
 
 export default router;

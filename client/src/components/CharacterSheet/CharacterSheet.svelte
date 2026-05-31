@@ -3,7 +3,6 @@
   import { calculateModifier, calculateHitpoints } from '../../util/dndCalculations.js';
   import { fetchPut } from '../../util/fetchUtil';
   import { classList, raceList, abilityList } from '../../data/characterData';
-  import toastr from 'toastr';
 
   // ============== is edit mode ============== //
   let editMode = $state(false);
@@ -27,18 +26,14 @@
   // ============== functions ============== //
   async function saveEdits() {
     character.set(characterEdits);
-    const result = await fetchPut(`/characters/${$character.id}`, characterEdits);
-    if (result.ok) {
-      toastr.info(result.message, 'success');
-    } else {
-      toastr.warning(result.message, 'error');
-    }
+
+    await fetchPut(`/characters/${$character.id}`, characterEdits);
+
     editMode = false;
   }
 </script>
 
 <div class="sheet">
-  <!-- Header with edit toggle -->
   <div class="sheet-header">
     <span class="sheet-title">Character Sheet</span>
     <button
@@ -55,7 +50,6 @@
     </button>
   </div>
 
-  <!-- Character info fields -->
   <div class="info-grid">
     <div class="display">
       <label for="nameInput">Name</label>
@@ -109,7 +103,6 @@
     </div>
   </div>
 
-  <!-- HP and AC display -->
   <div class="stat-bar">
     <div class="stat hp">
       <span class="stat-label">HP</span>
@@ -117,7 +110,6 @@
     </div>
   </div>
 
-  <!-- Ability scoers -->
   <div class="ability-score-overview">
     <h4>ABILITY SCORES</h4>
     {#each abilityList as ability}
@@ -144,7 +136,6 @@
 </div>
 
 <style>
-  /* ---- Sheet container ---- */
   .sheet {
     background-color: #12122a;
     border-radius: 12px;
@@ -158,7 +149,6 @@
     font-size: 0.8rem;
   }
 
-  /* ---- Header ---- */
   .sheet-header {
     display: flex;
     justify-content: space-between;
@@ -187,7 +177,6 @@
     background-color: #3a3a6a;
   }
 
-  /* ---- Character info grid ---- */
   .info-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -222,7 +211,6 @@
     padding: 2px 0;
   }
 
-  /* ---- HP ---- */
   .stat-bar {
     display: flex;
     align-items: center;
@@ -254,7 +242,6 @@
     font-weight: bold;
   }
 
-  /* ---- Section headers ---- */
   h4 {
     margin: 0;
     color: #555;
@@ -264,7 +251,6 @@
     padding-bottom: 3px;
   }
 
-  /* ---- Ability rows ---- */
 
   .ability-score-overview {
     padding: 6px 12px;
