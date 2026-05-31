@@ -6,12 +6,13 @@
   let { character } = $props();
 
   async function getCharacter(characterId) {
-    const data = await fetchGet(`/characters/${characterId}`);
-    chosenCharacter.set(data);
+    const result = await fetchGet(`/characters/${characterId}`);
+    chosenCharacter.set(result);
   }
 
   async function deleteCharacter(characterId) {
-    fetchDelete(`/characters/${characterId}`);
+    await fetchDelete(`/characters/${characterId}`);
+
     const updatedCharacters = $characters.filter((character) => character.id !== characterId);
     characters.set(updatedCharacters);
   }

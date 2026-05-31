@@ -1,6 +1,6 @@
 <script>
   import { fetchPost, fetchGet } from '../../util/fetchUtil';
-  import { users } from '../../stores/userstore.svelte';
+  import { users } from '../../stores/userstore';
 
   let { showModal = $bindable(), username = '', password = '', role = '' } = $props();
 
@@ -13,8 +13,10 @@
   async function Save(event) {
     event.preventDefault();
     await fetchPost('/users', { username, password, role });
-    const result = await fetchGet('/users');
-    users.set(result);
+
+    const updatedUsers = await fetchGet('/users');
+    users.set(updatedUsers);
+
     dialog.close();
   }
 </script>

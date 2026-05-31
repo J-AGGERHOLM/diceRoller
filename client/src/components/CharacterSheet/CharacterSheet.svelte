@@ -24,15 +24,16 @@
   );
 
   // ============== functions ============== //
-  function saveEdits() {
+  async function saveEdits() {
     character.set(characterEdits);
-    fetchPut(`/characters/${$character.id}`, characterEdits);
+
+    await fetchPut(`/characters/${$character.id}`, characterEdits);
+
     editMode = false;
   }
 </script>
 
 <div class="sheet">
-  <!-- Header with edit toggle -->
   <div class="sheet-header">
     <span class="sheet-title">Character Sheet</span>
     <button
@@ -49,21 +50,25 @@
     </button>
   </div>
 
-  <!-- Character info fields -->
   <div class="info-grid">
     <div class="display">
-      <label>Name</label>
+      <label for="nameInput">Name</label>
       {#if editMode}
-        <input type="text" bind:value={characterEdits.name} placeholder="Character name" />
+        <input
+          id="nameInput"
+          type="text"
+          bind:value={characterEdits.name}
+          placeholder="Character name"
+        />
       {:else}
         <span class="display-value">{$character?.name || '—'}</span>
       {/if}
     </div>
 
     <div class="display">
-      <label>Class</label>
+      <label for="classInput">Class</label>
       {#if editMode}
-        <select bind:value={characterEdits.class_name}>
+        <select id="classInput" bind:value={characterEdits.class_name}>
           <option value="" disabled>Select a class</option>
           {#each classList as classOption}
             <option value={classOption.name}>{classOption.name}</option>
@@ -75,9 +80,9 @@
     </div>
 
     <div class="display">
-      <label>Race</label>
+      <label for="raceInput">Race</label>
       {#if editMode}
-        <select bind:value={characterEdits.race}>
+        <select id="raceInput" bind:value={characterEdits.race}>
           <option value="" disabled>Select a race</option>
           {#each raceList as race}
             <option value={race.name}>{race.name}</option>
@@ -89,16 +94,15 @@
     </div>
 
     <div class="display">
-      <label>Level</label>
+      <label for="levelInput">Level</label>
       {#if editMode}
-        <input placeholder="level" bind:value={characterEdits.level} />
+        <input id="levelInput" placeholder="level" bind:value={characterEdits.level} />
       {:else}
         <span class="display-value">{$character?.level || '—'}</span>
       {/if}
     </div>
   </div>
 
-  <!-- HP and AC display -->
   <div class="stat-bar">
     <div class="stat hp">
       <span class="stat-label">HP</span>
@@ -106,7 +110,6 @@
     </div>
   </div>
 
-  <!-- Ability scoers -->
   <div class="ability-score-overview">
     <h4>ABILITY SCORES</h4>
     {#each abilityList as ability}
@@ -133,7 +136,6 @@
 </div>
 
 <style>
-  /* ---- Sheet container ---- */
   .sheet {
     background-color: #12122a;
     border-radius: 12px;
@@ -147,7 +149,6 @@
     font-size: 0.8rem;
   }
 
-  /* ---- Header ---- */
   .sheet-header {
     display: flex;
     justify-content: space-between;
@@ -176,7 +177,6 @@
     background-color: #3a3a6a;
   }
 
-  /* ---- Character info grid ---- */
   .info-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -211,7 +211,6 @@
     padding: 2px 0;
   }
 
-  /* ---- HP ---- */
   .stat-bar {
     display: flex;
     align-items: center;
@@ -224,10 +223,9 @@
     border-radius: 6px;
     padding: 6px;
     text-align: center;
-    width: 33%;
-  }
-
-  .hp {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
     background-color: #8f1e1e;
   }
 
@@ -244,7 +242,6 @@
     font-weight: bold;
   }
 
-  /* ---- Section headers ---- */
   h4 {
     margin: 0;
     color: #555;
@@ -254,7 +251,6 @@
     padding-bottom: 3px;
   }
 
-  /* ---- Ability rows ---- */
 
   .ability-score-overview {
     padding: 6px 12px;

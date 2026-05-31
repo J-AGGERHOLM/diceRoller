@@ -14,8 +14,10 @@
   async function Save(event) {
     event.preventDefault();
     await fetchPost('/characters', { name, race, class_name, level });
-    const result = await fetchGet('/characters');
-    characters.set(result);
+
+    const newCharacters = await fetchGet('/characters');
+    characters.set(newCharacters);
+
     dialog.close();
   }
 </script>

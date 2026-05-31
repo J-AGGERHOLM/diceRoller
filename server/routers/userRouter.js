@@ -23,37 +23,46 @@ router.get('/users/:userid', async (req, res) => {
 router.post('/users', async (req, res) => {
   const { username, password, role } = req.body;
   const hashedPassword = await hashPassword(password);
-
-  const [response] = await db.execute(
-    `INSERT INTO users (
+  try {
+    const [response] = await db.execute(
+      `INSERT INTO users (
         username, password, role)
         Values (?, ?, ?)`,
-    [username, hashedPassword, role],
-  );
+      [username, hashedPassword, role],
+    );
 
-  res.send({ data: 'user has been added to the database' });
+    res.status(200).send({ ok: true, message: 'User has been added to the database' });
+  } catch (error) {
+    res.status(400).send({ ok: false, message: 'Something went wrong on the server, try again.' });
+  }
 });
 
 router.put('/users/:userid', async (req, res) => {
   const { userid } = req.params;
   const { username, password, role } = req.body;
   const hashedPassword = await hashPassword(password);
+  try {
+    await db.execute(`UPDATE users SET username = ?, password = ?, role = ? WHERE id = ?`, [
+      username,
+      hashedPassword,
+      role,
+      userid,
+    ]);
 
-  await db.execute(`UPDATE users SET username = ?, password = ?, role = ? WHERE id = ?`, [
-    username,
-    hashedPassword,
-    role,
-    userid,
-  ]);
-
-  res.send({ data: 'user was updated' });
+    res.status(200).send({ ok: true, message: `${username} user was updated` });
+  } catch (error) {
+    res.status(400).send({ ok: false, message: 'Something went wrong on the server, try again.' });
+  }
 });
 
 router.delete('/users/:userid', async (req, res) => {
   const { userid } = req.params;
-
-  await db.execute(`DELETE FROM users WHERE id = ?`, [userid]);
-  res.send({ data: 'user was deleted' });
+  try {
+    await db.execute(`DELETE FROM users WHERE id = ?`, [userid]);
+    res.status(200).send({ ok: true, message: 'user was deleted' });
+  } catch (error) {
+    res.status(400).send({ ok: false, message: 'Something went wrong on the server, try again.' });
+  }
 });
 
 export default router;
