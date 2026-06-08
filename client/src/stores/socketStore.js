@@ -12,14 +12,14 @@ function connectSocket() {
   socket.on('server-sends-message', (data) => {
     console.log(data);
     currentMessage.set(data.data);
-    messageList.update((messageList) => [
-      ...messageList,
-      {
+    messageList.update((messageList) => {
+      messageList.push({
         characterName: data.characterName,
         timeSubmitted: data.timeSubmitted,
         message: data.message,
-      },
-    ]);
+      });
+      return messageList;
+    });
   });
 
   return socket;
